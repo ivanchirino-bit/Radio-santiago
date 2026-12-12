@@ -1,0 +1,20 @@
+--- a/src/Audio.cpp
++++ b/src/Audio.cpp
+@@ -1080,6 +1080,8 @@
+     } // max length in Chrome DevTools
+ 
+     const char* user_agent = "Mozilla/5.0 (X11; Linux x86_64) Chrome/146.0.0.0 Safari/537.36";
++    // Dial Santiago: StreamTheWorld no manda burst inicial si el User-Agent dice "Chrome"
++    if (c_host.valid() && strstr(c_host.get(), "streamtheworld")) user_agent = "VLC/3.0.21 LibVLC/3.0.21";
+ 
+     bool     res = false;   // return value
+     uint16_t port = 0;      // port number
+@@ -1245,6 +1247,8 @@
+ 
+     const char* user_agent = "Mozilla/5.0 (X11; Linux x86_64) Chrome/146.0.0.0 Safari/537.36";
+     if (m_f_alternative_user_agent) user_agent = "VLC/3.0.21 LibVLC/3.0.21 AppleWebKit/537.36 (KHTML, like Gecko)";
++    // Dial Santiago: StreamTheWorld no manda burst inicial si el User-Agent dice "Chrome"
++    if (hwoe.valid() && strstr(hwoe.get(), "streamtheworld")) user_agent = "VLC/3.0.21 LibVLC/3.0.21";
+ 
+     rqh.assignf("GET /{}", path);
+     rqh.append(" HTTP/1.1\r\n");
